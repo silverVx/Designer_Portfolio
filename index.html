@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashu — Graphic Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Rubik+Dirt&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Classic non-module Three.js UMD so page works over file:// double-click AND http:// -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Minimal Intro Gate -->
+  <section id="introGate" class="intro-gate" aria-label="Welcome intro">
+    <div class="intro-inner">
+      <p class="intro-hi">Hii, I am <span>Ashu</span>.</p>
+      <p class="intro-sub">Graphic Design</p>
+      <button type="button" class="intro-enter" id="enterPortfolio">
+        <span>Explore Portfolio</span>
+        <span class="enter-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <button type="button" class="intro-scroll-hint" id="introScrollBtn">
+      Scroll or tap anywhere to enter
+    </button>
+  </section>
+
+  <!-- Subtle background grid (center faded cleanly behind hero title) -->
+  <div id="stage" class="stage" aria-hidden="true">
+    <div class="bg-grid" id="bgGrid"></div>
+    <canvas id="wipe"></canvas>
+  </div>
+
+  <!-- Minimal interactive cursor (desktop fine pointer only) -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-lens" id="cursorLens" aria-hidden="true">
+    <span class="lens-tag">VIEW</span>
+  </div>
+
+  <header class="top" id="topbar">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2" />
+        <path d="M9 20L14 7.5L19 20M10.8 15.8H17.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>ASHU</span>
+    </a>
+
+    <nav class="nav" id="mainNav" aria-label="Primary navigation">
+      <a href="#top" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+
+      <div class="nav-drop" id="workDrop">
+        <button
+          type="button"
+          class="nav-link nav-drop-btn"
+          id="workDropBtn"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>Work</span>
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="drop-menu" id="workDropMenu" role="menu" aria-label="Work categories">
+          <a href="#cat-social" role="menuitem"><span>01</span>Social &amp; Promotional</a>
+          <a href="#cat-posters" role="menuitem"><span>02</span>Posters &amp; Print</a>
+          <a href="#cat-carousels" role="menuitem"><span>03</span>Carousels</a>
+          <a href="#cat-manipulation" role="menuitem"><span>04</span>Photo Manipulation</a>
+          <a href="#cat-ai" role="menuitem"><span>05</span>AI-Assisted</a>
+          <a href="#cat-story" role="menuitem"><span>06</span>Story-Based Design</a>
+          <a href="#cat-logo" role="menuitem"><span>07</span>Brand Identity</a>
+          <a href="#work" class="drop-all" role="menuitem">View All Work →</a>
+        </div>
+      </div>
+
+      <a href="#cases" class="nav-link">Stories</a>
+      <a href="#process" class="nav-link">Workflow</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="Theme mode">
+        <button type="button" data-set-theme="light" class="is-on" title="Light studio mode">Light</button>
+        <button type="button" data-set-theme="black" title="Pure black studio mode">Black</button>
+        <button type="button" data-set-theme="inverse" title="Inverse high-contrast mode">Inverse</button>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: Centered big Rubik Dirt "Port / folio" with dashed .tw rules + red dot,
+         plain center fading outward into grid, red-string pinboard around perimeter, character below -->
+    <section id="top" class="hero">
+      <div class="hero-board" id="heroBoard">
+        <svg class="hero-strings" id="heroStrings" aria-hidden="true"></svg>
+        <div class="hero-pins-layer" id="heroPinsLayer"></div>
+      </div>
+
+      <div class="hero-inner">
+        <p class="hero-kicker">Graphic Design</p>
+
+        <div class="tw">
+          <h1 aria-label="Portfolio">
+            <span>Port</span><span>folio<i class="dot" aria-hidden="true"></i></span>
+          </h1>
+        </div>
+
+        <div class="hero-character-wrap">
+          <figure class="hero-character">
+            <img
+              src="img/ashu-hero.jpg"
+              alt="Ashu — Graphic Designer portrait"
+              class="character-img"
+            />
+          </figure>
+        </div>
+
+        <a href="#about" class="hero-down" aria-label="Scroll to about section">
+          <span>Scroll Down</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 01 · About Me & Technical Skills Icons -->
+    <section id="about" class="band about">
+      <div class="about-text">
+        <p class="eyebrow">01 · About Me</p>
+        <h2>Hey, I'm Ashu.</h2>
+        <p class="lead">
+          I'm a Graphic Designer from Delhi with practical e-commerce and campaign experience — turning everyday brand messages into sharp, legible, and scroll-stopping visuals.
+        </p>
+        <p class="hand quote">
+          "Good design isn't just decoration — it's communication."
+        </p>
+
+        <div class="skills-block" aria-label="Technical skills and tools">
+          <p class="skills-label">Software &amp; Creative Stack</p>
+          <div class="skill-icons-grid">
+            <div class="skill-chip" title="Adobe Photoshop">
+              <span class="skill-badge badge-ps" aria-hidden="true">Ps</span>
+              <span class="skill-name">Photoshop</span>
+            </div>
+            <div class="skill-chip" title="Adobe Illustrator">
+              <span class="skill-badge badge-ai" aria-hidden="true">Ai</span>
+              <span class="skill-name">Illustrator</span>
+            </div>
+            <div class="skill-chip" title="Adobe InDesign">
+              <span class="skill-badge badge-id" aria-hidden="true">Id</span>
+              <span class="skill-name">InDesign</span>
+            </div>
+            <div class="skill-chip" title="Canva">
+              <span class="skill-badge badge-canva" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M14.8 9.4A3.7 3.7 0 0 0 9 12a3.7 3.7 0 0 0 5.8 2.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="skill-name">Canva</span>
+            </div>
+            <div class="skill-chip" title="ChatGPT">
+              <span class="skill-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.5L14.5 7.8L19.4 7.8L16.9 12.1L19.4 16.4L14.5 16.4L12 20.7L9.5 16.4L4.6 16.4L7.1 12.1L4.6 7.8L9.5 7.8Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="skill-name">ChatGPT</span>
+            </div>
+            <div class="skill-chip" title="Google Gemini">
+              <span class="skill-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3C12 8.2 15.8 12 21 12C15.8 12 12 15.8 12 21C12 15.8 8.2 12 3 12C8.2 12 12 8.2 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="skill-name">Gemini</span>
+            </div>
+            <div class="skill-chip" title="CapCut">
+              <span class="skill-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="5" width="16" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M9 8.5L15.5 12L9 15.5V8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="skill-name">CapCut</span>
+            </div>
+            <div class="skill-chip" title="MS Office">
+              <span class="skill-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                  <rect x="13" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                  <rect x="4" y="13" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                  <rect x="13" y="13" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </span>
+              <span class="skill-name">MS Office</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <figure class="portrait-showcase paper">
+          <img
+            src="img/ashu-think.jpg"
+            alt="Ashu thinking through concepts with a pencil"
+            class="character-img"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 · Work -->
+    <section id="work" class="band work">
+      <div class="work-head">
+        <div>
+          <p class="eyebrow">02 · Selected Work</p>
+          <h2>Projects By Discipline</h2>
+        </div>
+        <p class="lead">
+          Four curated pieces in every discipline — tap any card for its Problem, Idea, Execution &amp; Result.
+        </p>
+      </div>
+      <div id="workList"></div>
+    </section>
+
+    <!-- 03 · Stories & Reels -->
+    <section id="cases" class="band cases">
+      <div class="cases-head">
+        <div>
+          <p class="eyebrow">03 · Design Stories</p>
+          <h2>Problem, Direction &amp; Outcome</h2>
+        </div>
+        <p class="lead">
+          Deep-dive stories behind the Brand Identity systems — click any Brand Identity card above to jump right to its full story here.
+        </p>
+      </div>
+
+      <div class="case-timeline-wrap" id="caseTimelineWrap">
+        <div class="case-rail" aria-hidden="true">
+          <div class="case-rail-track"></div>
+          <div class="case-rail-fill" id="caseRailFill"></div>
+        </div>
+        <div id="caseList" class="case-timeline"></div>
+      </div>
+
+      <!-- Hover-to-Play Motion & Video Showcase -->
+      <div class="reel-section">
+        <div class="reel-head">
+          <div>
+            <p class="eyebrow">Motion &amp; Design Reels</p>
+            <h3>Hover To Preview · Tap To Open Theater</h3>
+          </div>
+          <p class="muted">Post cover displays at rest. Hover plays motion preview inline. Tap opens full theater controls &amp; playlist.</p>
+        </div>
+        <div id="reelGrid" class="reel-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04 · Researched Design Workflow -->
+    <section id="process" class="band process">
+      <div class="process-head">
+        <p class="eyebrow">From Brief to Final Design</p>
+        <h2>My Design Workflow</h2>
+        <p class="lead">A realistic production sequence built for clarity, creative rigor, and print-or-screen reliability.</p>
+      </div>
+
+      <div class="workflow-curve-wrap" id="workflowCurveWrap">
+        <svg class="wf-curve-svg" id="workflowCurveSvg" aria-hidden="true">
+          <path id="workflowPathBg" class="wf-path-bg" fill="none" />
+          <path id="workflowPathFill" class="wf-path-fill" fill="none" />
+        </svg>
+        <div class="workflow-curve" id="workflowGrid"></div>
+      </div>
+    </section>
+
+    <!-- 05 · Contact -->
+    <section id="contact" class="band contact">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <p class="eyebrow">05 · Contact</p>
+          <h2>Let's Create Something Sharp.</h2>
+          <p class="lead">
+            Looking for e-commerce creatives, campaign visuals, posters, or brand identity work? Let's talk directly.
+          </p>
+          <div class="contact-links">
+            <a class="cta primary" href="mailto:Officialyashh05@gmail.com">
+              <span>Email: Officialyashh05@gmail.com</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="cta" href="https://www.behance.net/" target="_blank" rel="noopener">
+              <span>Behance: yashhh kumar</span>
+            </a>
+            <a class="cta" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+              <span>LinkedIn: Yash_kumar</span>
+            </a>
+            <a class="cta" href="#top">
+              <span>Back To Top ↑</span>
+            </a>
+          </div>
+        </div>
+        <div class="contact-visual">
+          <figure class="portrait-showcase paper">
+            <img
+              src="img/ashu-thumbs.jpg"
+              alt="Ashu smiling with a thumbs up"
+              class="character-img"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© Ashu (Yash Kumar) · Graphic Design Portfolio</span>
+    <span>Three-Mode Contrast System · Built With Precision</span>
+  </footer>
+
+  <!-- Project Story Lightbox -->
+  <dialog id="lb" class="lb" aria-labelledby="lbTitle">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <div class="lb-body">
+      <figure class="lb-img">
+        <img id="lbImg" src="" alt="" />
+        <figcaption class="lb-cat" id="lbCat"></figcaption>
+      </figure>
+      <div class="lb-copy">
+        <h3 id="lbTitle"></h3>
+        <div class="lb-structured" id="lbStructured"></div>
+        <div class="lb-nav">
+          <button type="button" id="lbPrev">← Previous</button>
+          <span class="lb-counter" id="lbCounter">1 / 1</span>
+          <button type="button" id="lbNext">Next →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Separate Full-Screen Video Theater Dialog -->
+  <dialog id="videoModal" class="video-modal" aria-labelledby="vmTitle">
+    <div class="vm-shell">
+      <header class="vm-top">
+        <div>
+          <span class="vm-kicker">Design Video Studio</span>
+          <h3 id="vmTitle">Motion Reel</h3>
+        </div>
+        <button type="button" class="vm-close" id="vmClose" aria-label="Close video player">×</button>
+      </header>
+
+      <div class="vm-layout">
+        <div class="vm-stage">
+          <video id="vmVideo" playsinline preload="metadata"></video>
+          <div class="vm-controls" id="vmControls">
+            <button type="button" id="vmPlay" class="vm-btn">Pause</button>
+            <input type="range" id="vmSeek" class="vm-seek" min="0" max="100" value="0" aria-label="Seek timeline" />
+            <span id="vmTime" class="vm-time">0:00 / 0:00</span>
+            <button type="button" id="vmMute" class="vm-btn">Mute</button>
+            <input type="range" id="vmVol" class="vm-vol" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+            <select id="vmSpeed" class="vm-select" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+            <button type="button" id="vmLoop" class="vm-btn is-active" title="Toggle loop">Loop</button>
+            <button type="button" id="vmPip" class="vm-btn" title="Picture in Picture">PiP</button>
+            <button type="button" id="vmFull" class="vm-btn" title="Fullscreen">⛶</button>
+          </div>
+          <p class="vm-desc" id="vmDesc"></p>
+        </div>
+
+        <aside class="vm-playlist">
+          <p class="vm-list-title">All Video Reels</p>
+          <div id="vmList" class="vm-list"></div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
